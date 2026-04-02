@@ -1,0 +1,50 @@
+{
+	"name": "n8n-nodes-clio",
+	"version": "0.1.0",
+	"description": "n8n community node for Clio legal practice management software",
+	"license": "MIT",
+	"author": {
+		"name": "Jason Kosloski"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/jasonkosloski/clion8n.git"
+	},
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"clio",
+		"legal"
+	],
+	"scripts": {
+		"build": "tsc",
+		"build:watch": "tsc --watch",
+		"lint": "eslint . --ext .ts",
+		"lint:fix": "eslint . --ext .ts --fix",
+		"prepublishOnly": "npm run build"
+	},
+	"files": [
+		"dist",
+		"nodes/**/*.svg",
+		"credentials/**/*.svg"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"credentials": [
+			"dist/credentials/ClioOAuth2Api.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Clio/Clio.node.js"
+		]
+	},
+	"devDependencies": {
+		"@typescript-eslint/eslint-plugin": "^7.0.0",
+		"@typescript-eslint/parser": "^7.0.0",
+		"eslint": "^8.56.0",
+		"prettier": "^3.2.0",
+		"typescript": "~5.4.0"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
