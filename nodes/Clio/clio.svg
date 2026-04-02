@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="8" fill="#1B2E4B"/>
-  <text x="32" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="20" fill="#FFFFFF">clio</text>
+  <rect width="64" height="64" rx="12" fill="#0A2540"/>
+  <!-- C -->
+  <path d="M16.5 38.5c0-5.8 4.2-10.5 9.5-10.5 3.2 0 6 1.7 7.6 4.3l-3.2 2c-1-1.6-2.6-2.5-4.4-2.5-3.2 0-5.7 3-5.7 6.7s2.5 6.7 5.7 6.7c1.8 0 3.4-.9 4.4-2.5l3.2 2c-1.6 2.6-4.4 4.3-7.6 4.3-5.3 0-9.5-4.7-9.5-10.5z" fill="#FFFFFF"/>
+  <!-- l -->
+  <path d="M35 24h3.8v24.5H35z" fill="#FFFFFF"/>
+  <!-- i -->
+  <circle cx="43.4" cy="25.5" r="2.2" fill="#FFFFFF"/>
+  <path d="M41.5 28h3.8v20.5h-3.8z" fill="#FFFFFF"/>
+  <!-- o -->
+  <path d="M48 38.2c0-5.8 3.8-10.2 8-10.2s8 4.4 8 10.2-3.8 10.3-8 10.3-8-4.5-8-10.3zm12.2 0c0-3.7-1.9-6.5-4.2-6.5s-4.2 2.8-4.2 6.5 1.9 6.5 4.2 6.5 4.2-2.8 4.2-6.5z" fill="#FFFFFF"/>
 </svg>

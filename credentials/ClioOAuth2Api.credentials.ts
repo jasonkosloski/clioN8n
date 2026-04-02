@@ -1,4 +1,9 @@
-import type { ICredentialType, INodeProperties, Icon } from 'n8n-workflow';
+import type {
+	ICredentialType,
+	INodeProperties,
+	Icon,
+	ICredentialTestRequest,
+} from 'n8n-workflow';
 
 export class ClioOAuth2Api implements ICredentialType {
 	name = 'clioOAuth2Api';
@@ -19,6 +24,7 @@ export class ClioOAuth2Api implements ICredentialType {
 				{ name: 'Australia', value: 'au' },
 			],
 			default: 'us',
+			description: 'The Clio data region your account is hosted in',
 		},
 		{
 			displayName: 'Grant Type',
@@ -30,13 +36,15 @@ export class ClioOAuth2Api implements ICredentialType {
 			displayName: 'Authorization URL',
 			name: 'authUrl',
 			type: 'hidden',
-			default: 'https://app.clio.com/oauth/authorize',
+			default:
+				'={{$self["region"] === "ca" ? "https://ca.app.clio.com" : $self["region"] === "eu" ? "https://eu.app.clio.com" : $self["region"] === "au" ? "https://au.app.clio.com" : "https://app.clio.com"}}/oauth/authorize',
 		},
 		{
 			displayName: 'Access Token URL',
 			name: 'accessTokenUrl',
 			type: 'hidden',
-			default: 'https://app.clio.com/oauth/token',
+			default:
+				'={{$self["region"] === "ca" ? "https://ca.app.clio.com" : $self["region"] === "eu" ? "https://eu.app.clio.com" : $self["region"] === "au" ? "https://au.app.clio.com" : "https://app.clio.com"}}/oauth/token',
 		},
 		{
 			displayName: 'Authentication',
@@ -45,4 +53,13 @@ export class ClioOAuth2Api implements ICredentialType {
 			default: 'body',
 		},
 	];
+
+	test: ICredentialTestRequest = {
+		request: {
+			baseURL:
+				'={{$credentials.region === "ca" ? "https://ca.app.clio.com" : $credentials.region === "eu" ? "https://eu.app.clio.com" : $credentials.region === "au" ? "https://au.app.clio.com" : "https://app.clio.com"}}',
+			url: '/api/v4/users/who_am_i.json',
+			method: 'GET',
+		},
+	};
 }

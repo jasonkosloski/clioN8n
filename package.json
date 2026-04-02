@@ -1,6 +1,6 @@
 {
-	"name": "n8n-nodes-clio",
-	"version": "0.1.0",
+	"name": "n8n-nodes-clioapi",
+	"version": "0.2.0",
 	"description": "n8n community node for Clio legal practice management software",
 	"license": "MIT",
 	"author": {
@@ -17,7 +17,7 @@
 		"legal"
 	],
 	"scripts": {
-		"build": "tsc",
+		"build": "tsc && cp nodes/Clio/clio.svg dist/nodes/Clio/clio.svg",
 		"build:watch": "tsc --watch",
 		"lint": "eslint . --ext .ts",
 		"lint:fix": "eslint . --ext .ts --fix",
@@ -34,7 +34,8 @@
 			"dist/credentials/ClioOAuth2Api.credentials.js"
 		],
 		"nodes": [
-			"dist/nodes/Clio/Clio.node.js"
+			"dist/nodes/Clio/Clio.node.js",
+			"dist/nodes/Clio/ClioTrigger.node.js"
 		]
 	},
 	"devDependencies": {
